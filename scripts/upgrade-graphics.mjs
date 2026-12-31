@@ -59,7 +59,7 @@ replaceRegex(
 );
 replaceRegex(
   'src/render/characters/kitMaterial.ts',
-  /mat\\.customProgramCacheKey = \\(\\) => 'footballer-kit-[^']+';/,
+  /mat.customProgramCacheKey = .*;/,
   "mat.customProgramCacheKey = () => 'footballer-kit-tactica-pbr-v3';",
   'kit material shader cache',
 );
