@@ -308,7 +308,7 @@ replaceOnce(
     '        if (dive) {',
     '          dive.time = clamp(t / 0.72, 0, 1) * dive.getClip().duration * 0.98;',
     "          this.setTarget(scoop ? 'Imported_GkScoop' : 'Imported_GkDive', 0.92);",
-    '          this.applyLoco(loco, 0.08);'
+    '          this.applyLoco(loco, 0.08);',
     '        } else if (s.y > 0.03 || t < 0.25) {',
     "          const jump = this.actions.get('Jump_Loop')!;",
     '          jump.time = (this.time * 0.8) % jump.getClip().duration;',
