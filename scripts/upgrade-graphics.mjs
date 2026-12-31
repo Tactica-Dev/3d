@@ -382,4 +382,60 @@ replaceOnce(
   'game-side animation import',
 );
 
+
+replaceOnce(
+  'src/render/characters/footballer.ts',
+  [
+    '      case Anim.Kick:',
+    '      case Anim.Pass: {',
+    '        const shot = s.anim === Anim.Kick;',
+  ].join(String.fromCharCode(10)),
+  [
+    '      case Anim.Kick:',
+    '      case Anim.Pass: {',
+    "        if (this.actions.has(s.anim === Anim.Kick ? 'Imported_Kick' : 'Imported_Pass')) break;",
+    '        const shot = s.anim === Anim.Kick;',
+  ].join(String.fromCharCode(10)),
+  'avoid double kick/pass pose',
+);
+replaceOnce(
+  'src/render/characters/footballer.ts',
+  [
+    '      case Anim.Tackle: {',
+    '        const u = smoothstep(0, 0.12, t)',
+  ].join(String.fromCharCode(10)),
+  [
+    '      case Anim.Tackle: {',
+    "        if (this.actions.has('Imported_Tackle')) break;",
+    '        const u = smoothstep(0, 0.12, t)',
+  ].join(String.fromCharCode(10)),
+  'avoid double tackle pose',
+);
+replaceOnce(
+  'src/render/characters/footballer.ts',
+  [
+    '      case Anim.Header: {',
+    '        const c = 0.12;',
+  ].join(String.fromCharCode(10)),
+  [
+    '      case Anim.Header: {',
+    "        if (this.actions.has('Imported_Header')) break;",
+    '        const c = 0.12;',
+  ].join(String.fromCharCode(10)),
+  'avoid double header pose',
+);
+replaceOnce(
+  'src/render/characters/footballer.ts',
+  [
+    '      case Anim.Skill: {',
+    '        const u = clamp(t / 0.3, 0, 1);',
+  ].join(String.fromCharCode(10)),
+  [
+    '      case Anim.Skill: {',
+    "        if (this.actions.has('Imported_Skill')) break;",
+    '        const u = clamp(t / 0.3, 0, 1);',
+  ].join(String.fromCharCode(10)),
+  'avoid double skill pose',
+);
+
 console.log('Applied the Tactica realism and local animation-import upgrades.');
