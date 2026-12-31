@@ -221,7 +221,7 @@ replaceOnce(
 replaceOnce(
   'src/render/characters/footballer.ts',
   "  | 'LayToIdle';",
-  "  | 'LayToIdle'\n  | 'Imported_Pass'\n  | 'Imported_Kick'\n  | 'Imported_Header'\n  | 'Imported_Tackle'\n  | 'Imported_Dribble'\n  | 'Imported_Skill'\n  | 'Imported_GkCatch'\n  | 'Imported_GkDive';",
+  "  | 'LayToIdle'\n  | 'Imported_Pass'\n  | 'Imported_Kick'\n  | 'Imported_Header'\n  | 'Imported_Tackle'\n  | 'Imported_Dribble'\n  | 'Imported_Skill'\n  | 'Imported_GkCatch'\n  | 'Imported_GkScoop'\n  | 'Imported_GkDive';",
   'imported action types',
 );
 replaceOnce(
@@ -262,6 +262,15 @@ replaceOnce(
     '      default: {',
   ].join(String.fromCharCode(10)),
   [
+    '      case Anim.Hold: {',
+    "        const action = s.isGK ? this.actions.get('Imported_GkCatch') : undefined;",
+    '        if (action) {',
+    '          action.time = clamp(t / 0.62, 0, 1) * action.getClip().duration * 0.98;',
+    "          this.setTarget('Imported_GkCatch', 0.92);",
+    '          this.applyLoco(loco, 0.08);',
+    '        } else this.applyLoco(loco, 1);',
+    '        break;',
+    '      }',
     '      case Anim.Tackle: {',
     "        const action = this.actions.get('Imported_Tackle');",
     '        if (action) {',
@@ -294,11 +303,12 @@ replaceOnce(
     '        break;',
     '      }',
     '      case Anim.Dive: {',
-    "        const dive = s.isGK ? this.actions.get('Imported_GkDive') : undefined;",
+    "        const scoop = s.isGK && s.y < 0.38 ? this.actions.get('Imported_GkScoop') : undefined;",
+    "        const dive = s.isGK ? scoop ?? this.actions.get('Imported_GkDive') : undefined;",
     '        if (dive) {',
     '          dive.time = clamp(t / 0.72, 0, 1) * dive.getClip().duration * 0.98;',
-    "          this.setTarget('Imported_GkDive', 0.92);",
-    '          this.applyLoco(loco, 0.08);',
+    "          this.setTarget(scoop ? 'Imported_GkScoop' : 'Imported_GkDive', 0.92);",
+    '          this.applyLoco(loco, 0.08);'
     '        } else if (s.y > 0.03 || t < 0.25) {',
     "          const jump = this.actions.get('Jump_Loop')!;",
     '          jump.time = (this.time * 0.8) % jump.getClip().duration;',
