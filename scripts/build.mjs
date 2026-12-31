@@ -35,6 +35,31 @@ writeFileSync(patchPath, patch);
 run('git', ['apply', '--check', patchPath], SOURCE);
 run('git', ['apply', patchPath], SOURCE);
 
+// DOM typings allow HTMLElement.hidden to be boolean or the special
+// "until-found" value. Treat either as the current hidden state, then write a
+// strict boolean back to the element. This keeps the spectator menu handler
+// compatible with the current TypeScript DOM library.
+const uiPath = join(SOURCE, 'src', 'ui', 'ui.ts');
+let uiSource = readFileSync(uiPath, 'utf8');
+const cameraMenuMethod = 'private setCameraMenuOpen(open: boolean): void {';
+if (uiSource.includes(cameraMenuMethod)) {
+  uiSource = uiSource.replace(
+    cameraMenuMethod,
+    'private setCameraMenuOpen(open: boolean | string): void {\\n    const isOpen = Boolean(open);'
+  );
+  uiSource = uiSource.replace(
+    'this.hudRefs.cameraMenu.hidden = !open;',
+    'this.hudRefs.cameraMenu.hidden = !isOpen;'
+  );
+  uiSource = uiSource.replace(
+    "?.setAttribute('aria-expanded', String(open));",
+    "?.setAttribute('aria-expanded', String(isOpen));"
+  );
+  writeFileSync(uiPath, uiSource);
+} else if (!uiSource.includes('private setCameraMenuOpen(open: boolean | string): void {')) {
+  throw new Error('The spectator camera menu handler was not found; refusing to publish an unverified camera patch.');
+}
+
 console.log('Installing the pinned dependencies and building the browser game…');
 run('npm', ['ci', '--no-audit', '--no-fund'], SOURCE);
 run('npm', ['run', 'build'], SOURCE);
