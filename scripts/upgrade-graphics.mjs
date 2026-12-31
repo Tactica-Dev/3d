@@ -38,8 +38,23 @@ replaceOnce(
 );
 replaceRegex(
   'src/render/characters/kitMaterial.ts',
-  /if\\s*\\(kitR\\s*>\\s*0\\.5\\)\\s*roughnessFactor\\s*=\\s*[^;]+;/,
-  'if (kitR == 0.0) {\\n          roughnessFactor = 0.48 + (kHash(floor(vBind.xy * 170.0)) - 0.5) * 0.035;\\n        } else if (kitR == 1.0) {\\n          float weave = sin(vBind.x * 1250.0) * sin(vBind.y * 980.0);\\n          roughnessFactor = clamp(0.82 + weave * 0.025, 0.76, 0.89);\\n        } else if (kitR == 2.0) {\\n          roughnessFactor = 0.9;\\n        } else if (kitR == 3.0) {\\n          roughnessFactor = 0.84;\\n        } else if (kitR == 4.0) {\\n          roughnessFactor = 0.36;\\n        } else if (kitR == 5.0) {\\n          roughnessFactor = 0.58;\\n        }',
+  /if\s*\(kitR\s*>\s*0\.5\)\s*roughnessFactor\s*=\s*[^;]+;/,
+  [
+    'if (kitR == 0.0) {',
+    '  roughnessFactor = 0.48 + (kHash(floor(vBind.xy * 170.0)) - 0.5) * 0.035;',
+    '} else if (kitR == 1.0) {',
+    '  float weave = sin(vBind.x * 1250.0) * sin(vBind.y * 980.0);',
+    '  roughnessFactor = clamp(0.82 + weave * 0.025, 0.76, 0.89);',
+    '} else if (kitR == 2.0) {',
+    '  roughnessFactor = 0.9;',
+    '} else if (kitR == 3.0) {',
+    '  roughnessFactor = 0.84;',
+    '} else if (kitR == 4.0) {',
+    '  roughnessFactor = 0.36;',
+    '} else if (kitR == 5.0) {',
+    '  roughnessFactor = 0.58;',
+    '}',
+  ].join(String.fromCharCode(10)),
   'cloth/skin roughness separation',
 );
 replaceOnce(
