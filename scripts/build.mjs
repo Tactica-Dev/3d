@@ -60,6 +60,9 @@ if (uiSource.includes(cameraMenuMethod)) {
   throw new Error('The spectator camera menu handler was not found; refusing to publish an unverified camera patch.');
 }
 
+console.log('Applying the Tactica realism and animation-import upgrades…');
+run('node', [join(ROOT, 'scripts', 'upgrade-graphics.mjs'), SOURCE]);
+
 console.log('Installing the pinned dependencies and building the browser game…');
 run('npm', ['ci', '--no-audit', '--no-fund'], SOURCE);
 run('npm', ['run', 'build'], SOURCE);
