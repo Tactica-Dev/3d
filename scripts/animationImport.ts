@@ -24,7 +24,7 @@ const SPECS: ImportSpec[] = [
   { key: 'Idle_Loop', candidates: ['Soccer Idle.fbx', 'offensive idle.fbx'] },
   { key: 'Walk_Loop', candidates: ['Jog Forward.fbx', 'jog forward.fbx'] },
   { key: 'Jog_Fwd_Loop', candidates: ['Jog Forward Diagonal.fbx', 'jog forward diagonal.fbx'] },
-  { key: 'Sprint_Loop', candidates: ['Strike Foward Jog.fbx', 'strike foward jog.fbx'] },
+  { key: 'Sprint_Loop', candidates: ['Strike Forward Jog.fbx', 'strike forward jog.fbx', 'Strike Foward Jog.fbx'] },
   { key: 'Imported_Dribble', candidates: ['Dribble.fbx', 'stall soccerball.fbx'] },
   { key: 'Imported_Pass', candidates: ['Soccer Pass.fbx', 'soccer pass.fbx'] },
   { key: 'Imported_Kick', candidates: ['Soccer Penalty Kick.fbx', 'soccer penalty kick.fbx'] },
