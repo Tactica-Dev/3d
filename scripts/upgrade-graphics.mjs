@@ -460,4 +460,27 @@ replaceOnce(
   'avoid double skill pose',
 );
 
+
+// 7. Ground the ball visually and give it a controlled football-like PBR highlight.
+replaceOnce('src/render/matchView.ts','  private ball: THREE.Mesh;','  private ball: THREE.Mesh;\n  private ballShadow: THREE.Mesh;\n  private ballShadowMaterial: THREE.MeshBasicMaterial;','ball shadow fields');
+replaceOnce('src/render/matchView.ts','new THREE.SphereGeometry(BALL.radius * 1.2, 32, 20),','new THREE.SphereGeometry(BALL.radius * 1.08, 48, 32),','ball geometry refinement');
+replaceOnce('src/render/matchView.ts','new THREE.MeshPhysicalMaterial({ map: bt, roughness: 0.45, metalness: 0.0, clearcoat: 0.8, clearcoatRoughness: 0.18 }),','new THREE.MeshPhysicalMaterial({ map: bt, roughness: 0.32, metalness: 0.0, clearcoat: 0.48, clearcoatRoughness: 0.28, envMapIntensity: 0.9, specularIntensity: 0.55 }),','football PBR material');
+replaceOnce('src/render/matchView.ts','    this.ball.castShadow = preset.shadows;\n    this.root.add(this.ball);','    this.ball.castShadow = preset.shadows;\n    this.root.add(this.ball);\n    this.ballShadowMaterial = new THREE.MeshBasicMaterial({ color: 0x07100a, transparent: true, opacity: 0.42, depthWrite: false, toneMapped: false });\n    this.ballShadow = new THREE.Mesh(new THREE.CircleGeometry(1, 32), this.ballShadowMaterial);\n    this.ballShadow.rotation.x = -Math.PI / 2;\n    this.ballShadow.position.y = 0.019;\n    this.ballShadow.renderOrder = 2;\n    this.root.add(this.ballShadow);','dedicated ball contact shadow');
+replaceOnce('src/render/matchView.ts','    this.ball.position.copy(this.ballPos);','    this.ball.position.copy(this.ballPos);\n    const ballHeight = Math.max(0, this.ballPos.y - BALL.radius);\n    const shadowScale = 0.17 + Math.min(0.2, ballHeight * 0.13);\n    this.ballShadow.position.set(this.ballPos.x, 0.019, this.ballPos.z);\n    this.ballShadow.scale.set(shadowScale * (1 + ballHeight * 0.45), shadowScale * (1 + ballHeight * 0.45), 1);\n    this.ballShadowMaterial.opacity = Math.max(0.12, 0.46 - ballHeight * 0.19);','update ball contact shadow');
+
+// 8. Natural grass is diffuse and very rough, not glossy.
+replaceOnce('src/render/stadium.ts','      mat.normalMap = surf.normal;\n      mat.normalScale.set(0.7, 0.7);\n      mat.roughnessMap = surf.rough;\n      mat.roughness = 1;','      mat.normalMap = surf.normal;\n      mat.normalScale.set(0.42, 0.42);\n      // Grass is a diffuse dielectric surface; avoid a wet sheen from the scanned roughness map.\n      mat.roughnessMap = null;\n      mat.roughness = 0.97;\n      mat.envMapIntensity = 0.08;','matte natural pitch response');
+replaceOnce('src/render/stadium.ts','const mat = new THREE.MeshStandardMaterial({ color: 0x4f9a3c, roughness: 0.88, metalness: 0 });','const mat = new THREE.MeshStandardMaterial({ color: 0x477f32, roughness: 0.97, metalness: 0, envMapIntensity: 0.08 });','pitch base colour and roughness');
+replaceOnce('src/render/stadium.ts','vec3 turfTint = mix(vec3(1.0), turfRGB * 1.85, uHasTurf);','vec3 turfTint = mix(vec3(1.0), turfRGB * 1.18, uHasTurf);','reduce overbright turf albedo');
+
+// 9. Separate the first cushioning/receive touch from repeated dribbling.
+replaceOnce('src/render/characters/footballer.ts',"  | 'Imported_Dribble'\n  | 'Imported_Skill'","  | 'Imported_Dribble'\n  | 'Imported_Receive'\n  | 'Imported_Skill'",'receive clip type');
+replaceRegex('src/render/characters/footballer.ts',/    \/\/ Dribble touch:[\s\S]*?\n    }/,'    // Receiving/control is a one-off cushioning action; repeated touches use the separate dribble loop.\n    if (s.touchAge >= 0 && s.touchAge < 0.30 && s.hasBall && s.anim === Anim.Locomotion) {\n      const receive = this.actions.get("Imported_Receive");\n      if (receive) {\n        receive.time = clamp(s.touchAge / 0.30, 0, 1) * receive.getClip().duration * 0.96;\n        this.setTarget("Imported_Receive", 0.78);\n      } else {\n        const bump = Math.sin(Math.PI * clamp(s.touchAge / 0.30, 0, 1));\n        const side = s.touchFoot > 0 ? "l" : "r";\n        this.rot("thigh_" + side, X, -0.28 * bump);\n        this.rot("calf_" + side, X, -0.34 * bump);\n      }\n    }','separate receive and touch animation');
+replaceOnce('src/render/characters/footballer.ts',"    if (dribble && s && s.hasBall && s.anim === Anim.Locomotion && s.speed > 0.7) {","    if (dribble && s && s.hasBall && s.anim === Anim.Locomotion && s.speed > 0.7 && s.touchAge >= 0.30) {",'dribble loop after receive');
+
+// 10. Bring the ball into a tighter playing radius.
+replaceOnce('src/sim/world.ts','    const lead = tight ? 0.4 + p.speed * 0.05 : 0.55 + p.speed * 0.12;','    const lead = tight ? 0.29 + p.speed * 0.045 : 0.39 + p.speed * 0.075;','closer dribble control distance');
+replaceOnce('src/sim/world.ts','      const sp = sprinting ? base * 1.4 + 1.0 : tight ? Math.max(base * 1.02 + 0.25, 0.7) : Math.max(base * 1.12 + 0.35, 0.9);','      const sp = sprinting ? base * 1.22 + 0.55 : tight ? Math.max(base * 0.88 + 0.18, 0.55) : Math.max(base * 0.98 + 0.22, 0.65);','softer and shorter dribble touch speed');
+
+
 console.log('Applied the Tactica realism and local animation-import upgrades.');
