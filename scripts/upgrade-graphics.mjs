@@ -214,15 +214,43 @@ replaceOnce(
 );
 replaceOnce(
   'src/render/characters/footballer.ts',
-  '      case Anim.Tackle: {\n        rate = 25;',
-  "      case Anim.Kick:\n      case Anim.Pass: {\n        const key: ClipName = s.anim === Anim.Kick ? 'Imported_Kick' : 'Imported_Pass';\n        const action = this.actions.get(key);\n        if (action) {\n          const total = s.anim === Anim.Kick ? KICK_TIMING.shotTotal : KICK_TIMING.passTotal;\n          action.time = clamp(t / Math.max(0.01, total), 0, 1) * action.getClip().duration * 0.98;\n          this.setTarget(key, 0.92);\n          this.applyLoco(loco, 0.08);\n        } else this.applyLoco(loco, 1);\n        break;\n      }\n      case Anim.Tackle: {\n        rate = 25;",
+  '      case Anim.Slide: {',
+  [
+    '      case Anim.Kick:',
+    '      case Anim.Pass: {',
+    "        const key: ClipName = s.anim === Anim.Kick ? 'Imported_Kick' : 'Imported_Pass';",
+    '        const action = this.actions.get(key);',
+    '        if (action) {',
+    '          const total = s.anim === Anim.Kick ? KICK_TIMING.shotTotal : KICK_TIMING.passTotal;',
+    '          action.time = clamp(t / Math.max(0.01, total), 0, 1) * action.getClip().duration * 0.98;',
+    '          this.setTarget(key, 0.92);',
+    '          this.applyLoco(loco, 0.08);',
+    '        } else this.applyLoco(loco, 1);',
+    '        break;',
+    '      }',
+    '      case Anim.Slide: {',
+  ].join(String.fromCharCode(10)),
   'imported pass and shot clips',
 );
 replaceOnce(
   'src/render/characters/footballer.ts',
-  '      default: {\n        this.applyLoco(loco, 1);\n        // Moods: celebrating on the spot / dejected.',
   [
-    "      case Anim.Tackle: {",
+    '      case Anim.Header:',
+    '      case Anim.Dive: {',
+    '        rate = 20;',
+    '        if (s.y > 0.03 || t < 0.25) {',
+    "          const a = this.actions.get('Jump_Loop')!;",
+    '          a.time = (this.time * 0.8) % a.getClip().duration;',
+    "          this.setTarget('Jump_Loop', 1);",
+    '        } else {',
+    '          this.applyLoco(loco, 1);',
+    '        }',
+    '        break;',
+    '      }',
+    '      default: {',
+  ].join(String.fromCharCode(10)),
+  [
+    '      case Anim.Tackle: {',
     "        const action = this.actions.get('Imported_Tackle');",
     '        if (action) {',
     '          action.time = clamp(t / 0.5, 0, 1) * action.getClip().duration * 0.98;',
@@ -269,7 +297,7 @@ replaceOnce(
     '      default: {',
     '        this.applyLoco(loco, 1);',
     '        // Moods: celebrating on the spot / dejected.',
-  ].join('\n'),
+  ].join(String.fromCharCode(10)),
   'imported tackle, skill, header and keeper dive clips',
 );
 replaceOnce(
