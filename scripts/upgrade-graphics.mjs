@@ -57,10 +57,10 @@ replaceRegex(
   ].join(String.fromCharCode(10)),
   'cloth/skin roughness separation',
 );
-replaceOnce(
+replaceRegex(
   'src/render/characters/kitMaterial.ts',
-  "  mat.customProgramCacheKey = () => 'footballer-kit-v1';",
-  "  mat.customProgramCacheKey = () => 'footballer-kit-v2-skin-cloth-pbr';",
+  /mat\\.customProgramCacheKey = \\(\\) => 'footballer-kit-[^']+';/,
+  "mat.customProgramCacheKey = () => 'footballer-kit-tactica-pbr-v3';",
   'kit material shader cache',
 );
 
