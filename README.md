@@ -8,7 +8,9 @@ It does **not** replace or redraw the game graphics. The browser game continues 
 
 - Adds **Watch AI match** to the main menu.
 - Starts a normal 11v11 match using the selected teams and difficulty, with no human-controlled player.
-- Keeps the normal live-match HUD, camera controls, pause/resume, stadium, crowd and full-time flow.
+- Adds a visible **VIEW** selector during AI matches. Select **Broadcast**, **Dynamic**, or **Tactical** at any time; keyboard/controller camera cycling remains available too.
+- AI matches do not force intro, goal-celebration, or replay camera shots over the viewer's chosen view.
+- Keeps the normal live-match HUD, pause/resume, stadium, crowd and full-time flow.
 - Does not add spectator matches to the local personal-record history.
 - Retains the supplied motion/rendering improvements for player proportions, mass-weighted collisions, kit materials and player/shadow presentation.
 
