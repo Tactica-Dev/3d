@@ -45,7 +45,7 @@ const cameraMenuMethod = 'private setCameraMenuOpen(open: boolean): void {';
 if (uiSource.includes(cameraMenuMethod)) {
   uiSource = uiSource.replace(
     cameraMenuMethod,
-    'private setCameraMenuOpen(open: boolean | string): void {\\n    const isOpen = Boolean(open);'
+    'private setCameraMenuOpen(open: boolean | string): void { const isOpen = Boolean(open);'
   );
   uiSource = uiSource.replace(
     'this.hudRefs.cameraMenu.hidden = !open;',
