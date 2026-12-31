@@ -220,7 +220,7 @@ function retargetFbxAnimation(
   const scale = targetSize > 0.01 && sourceSize > 0.01 ? targetSize / sourceSize : 1;
   const retargeted = SkeletonUtils.retargetClip(targetMesh, sourceMesh, sourceClip, {
     names,
-    hip: 'pelvis',
+    hip: names['pelvis'] ?? 'Hips',
     scale,
     fps: 30,
     useFirstFramePosition: false,
