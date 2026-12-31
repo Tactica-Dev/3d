@@ -36,10 +36,10 @@ replaceOnce(
   '  mat.map = skinMap;\n  mat.color.copy(skinTint);\n  mat.metalness = 0;\n  // The body texture is skin only; garment colour comes from the generated kit shader below.\n  // A softer skin highlight is distinct from the broader, duller response of knitted fabric.\n  mat.roughness = 0.54;',
   'separate skin response',
 );
-replaceOnce(
+replaceRegex(
   'src/render/characters/kitMaterial.ts',
-  '        if (kitR > 0.5) roughnessFactor = kitR == 4.0 ? 0.32 : kitR == 5.0 ? 0.55 : 0.68;',
-  '        if (kitR == 0.0) {\n          // Exposed skin: soft, slightly tighter specular highlight, not the same sheen as the shirt.\n          roughnessFactor = 0.48 + (kHash(floor(vBind.xy * 170.0)) - 0.5) * 0.035;\n        } else if (kitR == 1.0) {\n          // Jersey knit: broad diffuse reflection with a fine woven roughness variation.\n          float weave = sin(vBind.x * 1250.0) * sin(vBind.y * 980.0);\n          roughnessFactor = clamp(0.82 + weave * 0.025, 0.76, 0.89);\n        } else if (kitR == 2.0) {\n          roughnessFactor = 0.9;\n        } else if (kitR == 3.0) {\n          roughnessFactor = 0.84;\n        } else if (kitR == 4.0) {\n          roughnessFactor = 0.36;\n        } else if (kitR == 5.0) {\n          roughnessFactor = 0.58;\n        }',
+  /if\\s*\\(kitR\\s*>\\s*0\\.5\\)\\s*roughnessFactor\\s*=\\s*[^;]+;/,
+  'if (kitR == 0.0) {\\n          roughnessFactor = 0.48 + (kHash(floor(vBind.xy * 170.0)) - 0.5) * 0.035;\\n        } else if (kitR == 1.0) {\\n          float weave = sin(vBind.x * 1250.0) * sin(vBind.y * 980.0);\\n          roughnessFactor = clamp(0.82 + weave * 0.025, 0.76, 0.89);\\n        } else if (kitR == 2.0) {\\n          roughnessFactor = 0.9;\\n        } else if (kitR == 3.0) {\\n          roughnessFactor = 0.84;\\n        } else if (kitR == 4.0) {\\n          roughnessFactor = 0.36;\\n        } else if (kitR == 5.0) {\\n          roughnessFactor = 0.58;\\n        }',
   'cloth/skin roughness separation',
 );
 replaceOnce(
