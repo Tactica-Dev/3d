@@ -57,18 +57,6 @@ replaceRegex(
   ].join(String.fromCharCode(10)),
   'cloth/skin roughness separation',
 );
-replaceRegex(
-  'src/render/characters/kitMaterial.ts',
-  /mapN\\.xy \\*= 0\\.3;\\s*vec2 w = vBind\\.xy \\* vec2\\(900\\.0, 900\\.0\\);\\s*mapN\\.xy \\+= \\(vec2\\(kHash\\(floor\\(w\\)\\), kHash\\(floor\\(w\\) \\+ 7\\.0\\)\\) - 0\\.5\\) \\* 0\\.08;/,
-  [
-    'mapN.xy *= 0.24;',
-    'vec2 w = vBind.xy * vec2(1150.0, 1150.0);',
-    'float thread = sin(w.x * 1.7) * sin(w.y * 1.35);',
-    'mapN.xy += (vec2(kHash(floor(w)), kHash(floor(w) + 7.0)) - 0.5) * 0.085;',
-    'mapN.xy += vec2(thread, -thread) * 0.018;',
-  ].join(String.fromCharCode(10)),
-  'fabric weave normal detail',
-);
 replaceOnce(
   'src/render/characters/kitMaterial.ts',
   "  mat.customProgramCacheKey = () => 'footballer-kit-v1';",
